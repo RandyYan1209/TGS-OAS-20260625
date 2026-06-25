@@ -1,0 +1,97 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "國土測繪圖資雲地籍圖WMTS服務",
+    "version": "v1",
+    "description": "提供國土測繪圖資雲地籍圖WMTS服務。"
+  },
+  "servers": [
+    {
+      "url": "https://landmaps.nlsc.gov.tw/S_Maps/wmts"
+    }
+  ],
+  "tags": [
+    {
+      "name": "地籍圖WMTS",
+      "description": "地籍圖WMTS"
+    }
+  ],
+  "paths": {
+    "/DMAPS/{TileMatrix}/{TileRow}/{TileCol}": {
+      "get": {
+        "operationId": "2dms_cadwmt_v1_DMAPS",
+        "summary": "取得地籍圖磚",
+        "description": "取得地籍圖磚",
+        "tags": [
+          "地籍圖WMTS"
+        ],
+        "x-updateTime": "2026-06-12T15:30:23+08:00",
+        "parameters": [
+
+          {
+            "name": "TileMatrix",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "縮放層級 (zoom level)"
+          },
+          {
+            "name": "TileRow",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "圖磚行號"
+          },
+          {
+            "name": "TileCol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "圖磚列號"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "image/png",
+                "image/jpeg"
+              ]
+            },
+            "description": "輸出圖磚格式"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳 WMTS 圖磚",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+
+  }
+}

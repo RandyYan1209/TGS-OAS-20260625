@@ -1,0 +1,108 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "國土測繪多維度空間I3S服務",
+    "version": "v1",
+    "description": "國土測繪多維度空間I3S服務描述。"
+  },
+  "servers": [
+    {
+      "url": "https://i3s.nlsc.gov.tw"
+    }
+  ],
+  "tags": [
+    {
+      "name": "建物模型",
+      "description": "建物模型描述"
+    },
+    {
+      "name": "其他",
+      "description": "其他" 
+    }
+  ],
+  "paths": { 
+    "/building/i3s/SceneServer/layers/{建物服務代碼}": {
+      "get": {
+        "operationId": "3dms_i3s_v1_building",
+        "summary": "取得建物模型 ",
+        "description": "取得建物模型 ",
+        "tags": [
+          "建物模型"
+        ],
+        "x-updateTime": "2026-06-12T15:30:23+08:00",
+        "parameters": [
+                {
+                  "name": "建物服務代碼",
+                  "in": "path",
+                  "description": "欲查詢建物服務(1=xx、2=00、3=…)",
+                  "required": true,
+                  "schema": {
+                    "enum": ["1","2","3"],
+                    "type": "number"
+                  }
+                }
+      ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    },
+    "/WebApi/PartialBuildingService/I3S_Service/i3s/rest/services/{參數1}/SceneServer/layers/0": {
+      "servers": [
+        {
+          "url": "https://download03.nlsc.gov.tw"
+        }
+      ],
+      "get": {
+        "operationId": "3dms_i3s_v1_PBSService",
+        "summary": "三維建物單棟或區域式服務發布I3S",
+        "description": "三維建物單棟或區域式服務發布I3S",
+        "tags": [
+          "其他"
+        ],
+        "x-updateTime": "2026-06-12T15:30:23+08:00",
+        "parameters": [
+                {
+                  "name": "參數1",
+                  "in": "path",
+                  "description": "欲查詢建物服務(1=xx、2=00、3=…)",
+                  "required": true,
+                  "schema": {
+                    "type": "string",
+                    "example":"001"
+                  }
+                }
+      ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+
+
+  }
+}

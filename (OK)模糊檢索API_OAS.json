@@ -1,0 +1,140 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "國土測繪圖資雲模糊檢索API服務",
+    "version": "v1",
+    "description": "提供國土測繪圖資雲模糊檢索API服務。"
+  },
+  "servers": [
+    {
+      "url": "https://api.nlsc.gov.tw"
+    }
+  ],
+  "tags": [
+    {
+      "name": "路名清單",
+      "description": "路名清單描述"
+    },
+    {
+      "name": "其他類",
+      "description": "其他類描述"
+    }
+  ],
+  "paths": {
+    "/idc/LineQueryAddr": {
+      "get": {
+        "operationId": "2dms_addrm_v1_LineQueryAddr",
+        "summary": "取得ADR_006坐標回傳門牌服務－線坐標",
+        "description": "取得ADR_006坐標回傳門牌服務－線坐標",
+        "tags": [
+          "其他類"
+        ],
+        "x-updateTime": "2026-06-12T15:30:23+08:00",
+        "responses": {
+          "200": {
+            "description": "成功回傳",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountyItems"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    },
+    "/idc/ListRoad/A/{TownNo}": {
+      "get": {
+        "operationId": "2dms_addrm_v1_ListRoad_A",
+        "summary": "取得ADR_003門牌服務–路名清單_臺北市",
+        "description": "取得ADR_003門牌服務–路名清單_臺北市",
+        "tags": [
+          "路名清單"
+        ],
+        "x-updateTime": "2026-06-13T08:51:32+08:00",
+        "parameters": [
+                {
+                  "name": "TownNo",
+                  "in": "path",
+                  "description": "欲查詢鄉鎮市區(A01=松山區、A02=大安區、A03=中正區、A05=萬華區、A09=大同區、A10=中山區、A11=文山區、A13=南港區、A14=內湖區、A15=士林區、A16=北投區、A17=信義區)",
+                  "required": true,
+                  "schema": {
+                    "enum": ["A01","A02","A03"],
+                    "type": "integer"
+                  }
+                }
+      ],
+        "responses": {
+          "200": {
+            "description": "成功回傳",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/roads"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+
+  },
+  "components": {
+    "schemas": {
+      "CountyItems": {
+        "type": "object",
+        "properties": {
+          "countyItem": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountyItem"
+            }
+          }
+        }
+      },
+      "CountyItem": {
+        "type": "object",
+        "properties": {
+          "countycode": {
+            "type": "string",
+            "example": "A"
+          },
+          "countyname": {
+            "type": "string",
+            "example": "臺北市"
+          }
+        }
+      },
+      "roads": {
+        "type": "object",
+        "properties": {
+          "road": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/roadItem"
+            }
+          }
+        }
+      },
+      "roadItem": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "八德街"
+          }
+        }
+      }
+
+    }
+
+  }
+}

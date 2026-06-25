@@ -1,0 +1,136 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "國土測繪圖資雲國土利用屬性API服務",
+    "version": "v1",
+    "description": "提供國土測繪圖資雲國土利用屬性API服務。"
+  },
+  "servers": [
+    {
+      "url": "https://api.nlsc.gov.tw"
+    }
+  ],
+  "tags": [
+    {
+      "name": "現況調查",
+      "description": "現況調查"
+    }
+  ],
+  "paths": {
+    "/other/LandUseCompare/{parameters1}/{parameters2}/{parameters3}": {
+      "get": {
+        "operationId": "dms_luseat_v1_LandUseCompare",
+        "summary": "取得LUI_001指定國土利用現況調查成果比較",
+        "description": "取得LUI_001指定國土利用現況調查成果比",
+        "tags": [
+          "現況調查"
+        ],
+        "x-updateTime": "2026-06-12T15:30:23+08:00",
+        "parameters": [
+          {
+            "name": "parameters1",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "104"
+            },
+            "description": "parameters1參數描述"
+          },
+          {
+            "name": "parameters2",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "098"
+            },
+            "description": "parameters2參數描述"
+          },
+          {
+            "name": "parameters3",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "E15"
+            },
+            "description": "parameters3參數描述"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/CADItem1"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CADItem1": {
+        "type": "object",
+        "properties": {
+          "sectStr": {
+            "type": "string",
+            "example": "6buO5piO5q61"  
+          },
+          "sect": {
+            "type": "string",
+            "example": "6buO5piO5q61"  
+          },
+          "officeStr": {
+            "type": "string",
+            "example": "5Lit6IiI"  
+          },
+          "office": {
+            "type": "string",
+            "example": "BC"  
+          },
+          "landno": {
+            "type": "string",
+            "example": "03420000"  
+          },
+          "cx": {
+            "type": "number",
+            "example": 120.633943  
+          },
+          "cy": {
+            "type": "number",
+            "example": 24.153468  
+          },
+          "lx": {
+            "type": "number",
+            "example": 120.633053  
+          },
+          "ly": {
+            "type": "number",
+            "example": 24.152829  
+          },
+          "rx": {
+            "type": "number",
+            "example": 120.634835  
+          },
+          "ry": {
+            "type": "number",
+            "example": 24.153634  
+          },
+          "extend": {
+            "type": "string",
+            "example": "0"  
+          }
+        }
+      }
+    }
+  }
+}

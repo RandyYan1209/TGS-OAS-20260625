@@ -1,0 +1,59 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "國土測繪多維度空間3DAPI服務",
+    "version": "v1",
+    "description": "提供國土測繪多維度空間3DAPI服務。"
+  },
+  "servers": [
+    {
+      "url": "https://download03.nlsc.gov.tw/WebApi"
+    }
+  ],
+  "tags": [
+    {
+      "name": "建物屬性",
+      "description": "建物屬性描述"
+    }
+  ],
+  "paths": {
+"/BuildingAttributes/QueryBuildingAttributes/{Type}": {
+      "post": {
+        "operationId":"3dms_bldg3d_v1_BAQueryBuildingAttributes",
+        "summary": "取得建物屬性查詢(查詢建物屬性)",
+        "description": "取得建物屬性查詢(查詢建物屬性)",
+        "tags": [
+          "建物屬性"
+        ],
+        "x-updateTime": "2026-06-12T15:30:23+08:00",
+        "parameters": [
+
+          {
+            "name": "Type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "example": 1
+            },
+            "description": "Type描述"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+  }
+}

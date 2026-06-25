@@ -1,0 +1,70 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "國土測繪圖資雲地籍圖API服務",
+    "version": "v1",
+    "description": "提供國土測繪圖資雲地籍圖API服務。"
+  },
+  "servers": [
+    {
+      "url": "https://api.nlsc.gov.tw"
+    }
+  ],
+  "tags": [
+    {
+      "name": "地籍圖",
+      "description": "地籍圖描述"
+    }
+  ],
+  "paths": {
+    "/dmaps/CadasMapPointQuery/{x}/{y}": {
+      "get": {
+        "operationId": "2dms_cadapi_v1_CadasMapPointQuery",
+        "summary": "取得MAP_002指定座標查詢「地籍圖」",
+        "description": "取得MAP_002指定座標查詢「地籍圖」",
+        "tags": [
+          "地籍圖"
+        ],
+        "x-updateTime": "2026-06-12T15:30:23+08:00",
+        "parameters": [
+          {
+            "name": "x",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "example": 120.634413
+            },
+            "description": "x參數描述"
+          },
+          {
+            "name": "y",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "example": 24.153282            
+            },
+            "description": "y參數描述"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳WFS資料",
+            "content": {
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string"	
+                }
+              }            
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+
+  }
+}

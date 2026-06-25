@@ -1,0 +1,80 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "國土測繪圖資雲路徑規劃API服務",
+    "version": "v1",
+    "description": "提供國土測繪圖資雲路徑規劃API服務。"
+  },
+  "servers": [
+    {
+      "url": "https://api.nlsc.gov.tw"
+    }
+  ],
+  "tags": [
+    {
+      "name": "節點",
+      "description": "節點描述"
+    }
+  ],
+  "paths": {
+    "/other/RoutesNode/{查詢點}/{坐標系統}/{檢索範圍}": {
+      "get": {
+        "operationId": "2dms_route_v1_RoutesNodes",
+        "summary": "取得ROU_003路徑規劃服務–節點查詢",
+        "description": "取得ROU_003路徑規劃服務–節點查詢",
+        "tags": [
+          "節點"
+        ],
+        "x-updateTime": "2026-06-12T15:30:23+08:00",
+        "parameters": [
+          {
+            "name": "查詢點",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "120.634413,24.153282"
+            },
+            "description": "查詢點參數描述"
+          },
+          {
+            "name": "坐標系統",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "EPSG:4326"            
+            },
+            "description": "坐標系統參數描述"
+          },
+          {
+            "name": "檢索範圍",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "example": 60            
+            },
+            "description": "檢索範圍參數描述"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type":"string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+
+  }
+}

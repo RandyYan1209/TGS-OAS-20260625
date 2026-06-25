@@ -1,0 +1,116 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "國土測繪圖資雲地段外圍圖WFS服務",
+    "version": "v1",
+    "description": "提供國土測繪雲地段外圍圖WFS服務。"
+  },
+  "servers": [
+    {
+      "url": "https://wfs.nlsc.gov.tw"
+    }
+  ],
+  "tags": [
+    {
+      "name": "地段外圍圖",
+      "description": "地段外圍圖描述"
+    }
+  ],
+  "paths": {
+    "/LANDSECT": {
+      "get": {
+        "operationId": "2dms_secwfs_v1_LanSect",
+        "summary": "取得地段外圍圖",
+        "description": "取得地段外圍圖",
+        "tags": [ 
+          "地段外圍圖"
+        ],
+        "x-updateTime": "2026-06-12T15:30:23+08:00",
+        "parameters": [ 
+          {
+            "name": "SERVICE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "WFS"
+              ]
+            },
+            "description": "服務類型，固定為 WFS"
+          },
+          {
+            "name": "REQUEST",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GetFeature"
+              ]
+            },
+            "description": "請求操作類型"
+          },
+          {
+            "name": "VERSION",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "1.3.0"
+            },
+            "description": "WFS 版本"
+          },
+          {
+            "name": "SRSName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "EPSG:3857"
+            },
+            "description": "座標參考系統"
+          },
+          {
+            "name": "BBOX",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "121.0,24.0,122.0,25.0"
+            },
+            "description": "邊界框 (minX,minY,maxX,maxY)"
+          },
+          {
+            "name": "outputFormat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GML"
+              ]
+            },
+            "description": "請求操作類型"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功回傳WFS資料",
+            "content": {
+              "application/gml+xml": {
+                "schema": {
+                  "type": "string"	
+                }
+              }            
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+
+  }
+}
